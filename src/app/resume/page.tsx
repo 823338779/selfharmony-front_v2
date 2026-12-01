@@ -130,7 +130,7 @@ export default function Home() {
                         marginTop: 5,
                         marginBottom: 5,
                         lineHeight: "21px"
-                    }}><Block/><b>大数据Agent方案</b>
+                    }}><Block/><b>基于语义层的 AI Native 数据分析平台（大数据 Agent 方案设计）</b>
                         <div style={{margin:0, paddingLeft:20}}>
                             <div><Block1/>设计以<b>Git为Agent侧与平台引擎侧隔离边界</b>的方案，通过符合dbt协议的YAML文件维护业务模型定义，作为平台指标、维度、数据集的定义来源；后续数据查询、分析操作均以这些定义为基准，实现<b>yml文件即语义</b></div>
                             <div><Block1/>在<b>理解dbt、MetricFlow开源代码实现的基础上</b>，围绕<b>数据建模、SQL生成等能力建设</b>开展<b>二次开发</b>，具体包括：
