@@ -151,29 +151,25 @@ export default function Home() {
                 <h3 style={projectCompanyStyle}>浙江大应科技</h3>
                 <div style={{fontSize: 16, lineHeight: "21px"}}>
                     <h4 style={{margin: "5px 0"}}>DataAgent</h4>
-                    <div>从 0 到 1 参与架构设计与方案落地。架构上采用 Git 托管 dbt 模型仓库，隔离 Agent 与业务平台，划分展示层和执行层，帮助 LLM 理解存量资产，降低 Agent 维护资产的操作成本。</div>
+                    <div>从 0 到 1 参与架构设计与落地。<b>架构上以 Git 托管的 dbt 模型仓库解耦 Agent 与业务平台</b>，让 LLM 通过统一的模型定义理解和维护已有数据资产。</div>
                     <ul style={projectListStyle}>
                         <li>
-                            <Block/><b>Agent侧</b>
-                            <div>根据业务需求改造 Agent 运行时的生命周期管理机制，开发面向具体场景的功能。</div>
+                            <Block/><b>Agent 侧</b>
                             <ul style={projectSublistStyle}>
-                                <li><Block1/>引入全生命周期 Workflow 框架，规范 dbt 建模和数据分析流程，降低 Skill 开发成本。</li>
-                                <li><Block1/>数据分析流程：在 Workflow 中引入业务本体概念（Ontology），表达真实物理世界的实体关系，让 LLM 根据本体拓扑自主选择查询路径。</li>
-                                <li><Block1/>dbt 建模开发流程：通过 Workflow 对接 Gitea，在业务库中保存临时变更文件，模拟 Git 暂存、审查、提交和推送流程，让 Agent 像开发本地代码一样维护 dbt 模型仓库。</li>
-                                <li><Block1/>沙盒机制</li>
-                                <li><Block1/>用户即时问答：设计 ask_human_tool，用快照中断和恢复 ReAct，将用户回答作为工具回执。</li>
-                                <li><Block1/>基于Elasticsearch的RAG方案：解决向量库只匹配语义不匹配关键字的问题，结合关键词匹配与向量检索进行混合召回。</li>
-                                <li><Block1/>提升长期记忆召回能力：为每个记忆切片标注所属领域。每次启动 ReAct 流程前，从数据库读取已有领域列表并注入工具提示词，供 LLM 按领域检索记忆。</li>
+                                <li><Block1/>用 Workflow 编排数据分析与 dbt 建模流程，减少重复开发 Skill 的工作量。</li>
+                                <li><Block1/>数据分析流程引入<b>业务本体（Ontology）</b>提供实体之间关系，让 LLM 沿关系拓扑自主选择查询路径。</li>
+                                <li><Block1/>dbt 建模流程对接 Gitea，在业务库暂存变更，支持 Agent 审查、提交和推送 dbt 模型。</li>
+                                <li><Block1/>基于<b>运行时快照</b>实现 ReAct 中断与恢复，将用户回答作为工具调用结果返回给 LLM。</li>
+                                <li><Block1/>基于 Elasticsearch 实现 <b>RAG 混合检索</b>，用关键词匹配补充向量检索遗漏的结果。</li>
+                                <li><Block1/>提升长期记忆召回能力：为每个记忆切片标注所属领域，ReAct 流程前把当前可选的所有的spec填进提示词</li>
                             </ul>
                         </li>
                         <li style={{breakInside: "avoid"}}>
-                            <Block/><b>执行层</b>
-                            <div>将开源的 dbt-core 和 MetricFlow 封装为 Python 服务。</div>
+                            <Block/><b>执行层 / dbt接入层</b>
                             <ul style={projectSublistStyle}>
-                                <li><Block1/>解除 dbt-core 和 MetricFlow 对本地文件系统的强依赖，适配分布式系统中访问dbt编译产物。</li>
-                                <li><Block1/>在此基础上进行二次开发，支持维度值映射和更灵活的多通路查询配置。</li>
-                                <li><Block1/>优化 dbt-core 中 Jinja 宏：摒弃外部定义的宏文件，dbt编译产物体积减轻到40%。</li>
-                                <li><Block1/>解析 SQL 并注入权限控制条件，防止sql越权查询。</li>
+                                <li><Block1/>将 dbt-core 和 MetricFlow 封装为<b>无状态 Python 服务</b>，解除对本地文件系统的依赖。</li>
+                                <li><Block1/>对开源代码二次开发：通过 SQL JOIN 实现维度值映射，支持多路径关联查询，解析 SQL 并注入权限条件。</li>
+                                <li><Block1/>优化 Jinja 宏加载，移除外部宏文件，使 <b>dbt 编译产物体积缩至原来的 40%</b>。</li>
                             </ul>
                         </li>
                     </ul>
