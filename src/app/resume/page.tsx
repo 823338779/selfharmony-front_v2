@@ -97,7 +97,7 @@ export default function Home() {
                     marginBottom: 6,
                     lineHeight: "21px"
                 }}>
-                    具备<u>从0到1设计系统架构解决方案并推动落地</u>的实践经验，能够分析多种业务场景的问题，将业务需求转化为系统方案，推进<u>需求分析、技术选型、架构设计、开发实现与上线交付</u>。
+                    具备<b>从0到1设计系统架构解决方案并推动落地</b>的实践经验，能够分析多种业务场景的问题，将业务需求转化为系统方案，推进<b>需求分析、技术选型、架构设计、开发实现与上线交付</b>。
                 </div>
 
                 <Header content={'个人技能'}></Header>
@@ -109,8 +109,7 @@ export default function Home() {
                         marginBottom: 6,
                         lineHeight: "21px"
                     }}>
-                        <u>编程语言：</u>
-                        熟练使用Java、GoLang
+                        <b>分布式系统架构设计</b>　基于业务设计多种分布式系统架构解决方案：异步任务中台；文件即资产模式下的agent架构；ETL、调度、物化完整流程系统架构。
                     </div>
                     <div style={{
                         paddingLeft: 0,
@@ -119,8 +118,7 @@ export default function Home() {
                         marginBottom: 6,
                         lineHeight: "21px"
                     }}>
-                        <u>开发组件：</u>
-                        Redis、Kafka；MySQL、PostgreSQL、Doris、StarRocks等OLAP引擎
+                        <b>Agent / 智能体</b>　重构通用 Agent 运行时，设计生命周期。接入大数据业务场景相关业务。
                     </div>
                     <div style={{
                         paddingLeft: 0,
@@ -129,8 +127,7 @@ export default function Home() {
                         marginBottom: 6,
                         lineHeight: "21px"
                     }}>
-                        <u>大数据技术：</u>
-                        具有Flink、Spark、Hive使用经验
+                        <b>性能优化</b>　对业务数据库拆表、代码性能优化、缓存方案等有多种实践经历。
                     </div>
                 </div>
 
