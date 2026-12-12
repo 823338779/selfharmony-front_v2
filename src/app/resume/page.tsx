@@ -30,6 +30,7 @@ const workExperience = [
 ];
 
 const projectCompanyStyle = {fontSize: 18, margin: "8px 0 3px"};
+const projectListStyle = {margin: 0, paddingLeft: 20};
 
 export default function Home() {
 
@@ -147,76 +148,69 @@ export default function Home() {
 
                 <Header content={'项目经历'}></Header>
                 <h3 style={projectCompanyStyle}>浙江大应科技</h3>
-                <div style={{marginTop: 0, marginBottom: 0, paddingLeft: 0, paddingRight: 0}}>
-                    <div style={{
-                        paddingLeft: 0,
-                        fontSize: 16,
-                        marginTop: 5,
-                        marginBottom: 5,
-                        lineHeight: "21px"
-                    }}><Block/><b>基于语义层的 AI Native 数据分析平台（大数据 Agent 方案设计）</b>
-                        <div style={{margin:0, paddingLeft:20}}>
-                            <div><Block1/>引入 <b>Alibaba Agent Framework</b>，完成数据分析平台 Agent 的框架化改造。采用工作流（Workflow）编排，分别设计并落地<b>数据建模工作流</b>和<b>数据分析工作流</b>。</div>
-                            <div><Block1/>设计以<b>Git为Agent侧与平台引擎侧隔离边界</b>的方案，通过符合dbt协议的YAML文件维护业务模型定义，作为平台指标、维度、数据集的定义来源；后续数据查询、分析操作均以这些定义为基准，实现<b>yml文件即语义</b></div>
-                            <div><Block1/>在<b>理解dbt、MetricFlow开源代码实现的基础上</b>，围绕<b>数据建模、SQL生成等能力建设</b>开展<b>二次开发</b>，具体包括：
-                                <div style={{margin:0, paddingLeft:20}}>
-                                    <div>1. 去除运行时本地文件依赖，改为从业务数据库读取模型内容，并封装为<b>无状态Python服务</b></div>
-                                    <div>2. 扩展<b>维度值映射</b>业务定义，在查询SQL中直接<b>关联维度值映射表</b>，将数值编码等原始维度值转换为对应的实际业务内容</div>
-                                    <div>3. 支持更完备的多通路设计，支持不同原表上的指标<b>各自指定维度关联路径</b>进行查询</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div style={{
-                        paddingLeft: 0,
-                        fontSize: 16,
-                        marginTop: 5,
-                        marginBottom: 5,
-                        lineHeight: "21px",
-                        breakInside: "avoid"
-                    }}><Block/><b>调度系统架构设计与落地</b>
-                        <div style={{margin:0, paddingLeft:20}}>
-                            <div><Block1/><b>从0到1设计并落地独立调度服务</b>，主导需求分析、架构选型、开发实现与上线发布，将原内嵌于业务系统的Quartz调度模块独立化；结合产品改造，采用<b>T+1任务实例预生成</b>，通过Kafka异步同步执行状态</div>
-                            <div><Block1/>设计<b>任务定义DSL与实例化插件</b>，支持日期范围拆分、自定义日历和手动补数，解耦业务任务定义与调度执行</div>
-                            <div><Block1/>设计基于<b>最终一致性</b>的任务注册及任务信息、执行记录对账机制；支持新旧系统并行、灰度切换与容灾回滚，保障迁移与跨系统数据同步</div>
-                        </div>
-                    </div>
-                    <div style={{
-                        paddingLeft: 0,
-                        fontSize: 16,
-                        marginTop: 5,
-                        marginBottom: 5,
-                        lineHeight: "21px"
-                    }}><Block/><b>数据物化与Spark构建</b>
-                        <div style={{margin:0, paddingLeft:20}}>
-                            <div><Block1/>基于指标、维度、筛选配置生成<b>SQL模板与OLAP物化表</b>；在调度实例生成阶段计算动态值，执行阶段渲染补数SQL、替换占位符，通过<b>INSERT OVERWRITE</b>写入物化表</div>
-                            <div><Block1/>提供<b>Spark数据构建能力</b>，支持大体量数据的物化构建</div>
-                            <div><Block1/>支持数据物化场景的<b>业务流量回放</b>，重放客户已有的物化任务，在版本发布前对比<b>新旧版本物化补数结果的一致性</b></div>
-                        </div>
-                    </div>
-                    <div style={{
-                        paddingLeft: 0,
-                        fontSize: 16,
-                        marginTop: 5,
-                        marginBottom: 5,
-                        lineHeight: "21px"
-                    }}><Block/><b>通用批量异步任务中台</b>
-                        <div style={{margin:0, paddingLeft:20}}>
-                            <div><Block1/>设计由<b>集群实例定期从数据库获取任务并执行</b>的异步任务中台；抽象统一的任务接入与执行能力，由业务遵循中台约定接入，减少业务专用适配逻辑</div>
-                        </div>
-                    </div>
-                    <div style={{
-                        paddingLeft: 0,
-                        fontSize: 16,
-                        marginTop: 5,
-                        marginBottom: 5,
-                        lineHeight: "21px"
-                    }}><Block/><b>性能优化</b>
-                        <div style={{margin:0, paddingLeft:20}}>
-                            <div><Block1/><b>PostgreSQL缓存与大表优化：</b>针对任务实例表中大JSON字段带来的读取压力，将高频查询字段拆至独立Basic表，降低查询IO与CPU负载</div>
-                            <div><Block1/><b>维度映射查询优化：</b>将维度值替换从Java内存处理下沉为<b>维度映射表与SQL JOIN</b>，支持自定义映射规则，减少应用侧CPU与内存开销</div>
-                        </div>
-                    </div>
+                <div style={{fontSize: 16, lineHeight: "21px"}}>
+                    <h4 style={{margin: "5px 0"}}>DataAgent</h4>
+                    <div>从 0 到 1 参与架构设计与方案落地。架构上采用 Git 托管 dbt 模型仓库，隔离 Agent 与业务平台，划分展示层和执行层，帮助 LLM 理解存量资产，降低 Agent 维护资产的操作成本。</div>
+                    <ul style={projectListStyle}>
+                        <li>
+                            <b>Agent侧</b>
+                            <div>根据业务需求改造 Agent 运行时的生命周期管理机制，开发面向具体场景的功能。</div>
+                            <ul style={projectListStyle}>
+                                <li>引入全生命周期 Workflow 框架，规范 dbt 建模和数据分析流程，降低 Skill 开发成本。</li>
+                                <li>数据分析：在 Workflow 中引入业务本体（Ontology），让 LLM 根据本体拓扑自主选择查询路径。</li>
+                                <li>dbt 建模开发流程：通过 Workflow 对接 Gitea，在业务库中保存临时变更文件，模拟 Git 暂存、审查、提交和推送流程，让 Agent 像开发本地代码一样维护 dbt 模型仓库。</li>
+                                <li>沙盒机制</li>
+                                <li>用户即时问答：设计 ask_human_tool，用快照中断和恢复 ReAct，将用户回答作为工具回执。</li>
+                                <li>RAG：使用 Elasticsearch 存储知识库，结合关键词匹配与向量检索进行混合召回。</li>
+                                <li>提升长期记忆召回能力：为每个记忆切片标注所属领域。每次启动 ReAct 流程前，从数据库读取已有领域列表并注入工具提示词，供 LLM 按领域检索记忆。</li>
+                            </ul>
+                        </li>
+                        <li style={{breakInside: "avoid"}}>
+                            <b>执行层</b>
+                            <div>将开源的 dbt-core 和 MetricFlow 封装为 Python 服务。</div>
+                            <ul style={projectListStyle}>
+                                <li>解除 dbt-core 和 MetricFlow 对本地文件系统的强依赖。</li>
+                                <li>在此基础上进行二次开发，支持维度值映射和更灵活的多通路查询配置。</li>
+                                <li>优化 dbt-core 中 Jinja 宏的执行性能。</li>
+                                <li>解析 SQL 并注入权限控制条件。</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h4 style={{margin: "8px 0 5px"}}>ETL、调度、查询命中 (非vibeCoding)</h4>
+                    <div>为加速海量数据的临时查询，按指定指标和维度调度物化任务，通过上卷聚合复用物化结果。</div>
+                    <ul style={projectListStyle}>
+                        <li>独立完成架构改造：拆分出独立调度服务，设计跨系统交互 DSL、通信流程和异步数据回收方案。
+                            <ul style={projectListStyle}>
+                                <li>难点在于调度服务独立后，如何在系统间信息隔离的情况下协调任务执行与数据回收。</li>
+                            </ul>
+                        </li>
+                        <li>基于平台定义的指标、维度等数据资产进行物化。</li>
+                        <li>收到外部查询时，根据查询条件判断物化数据能否上卷，命中后复用物化结果，加速查询。</li>
+                        <li>设计存量物化任务的灰度迁移流程。存量任务仍由旧系统调度，通过迁移接口分批注册到新系统。</li>
+                        <li>物化任务流量回放：
+                            <ul style={projectListStyle}>
+                                <li>设计 dryRun 流程，复用方案保存逻辑，跳过所有数据库操作，仅返回物化 SQL。</li>
+                                <li>在生产和预发环境分别执行 dryRun，再实际运行生成的两组 SQL，比对查询结果是否一致。</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h4 style={{margin: "8px 0 5px"}}>其他</h4>
+                    <ul style={projectListStyle}>
+                        <li>通用批量异步任务中台：统一接入接口，集群实例通过数据库染色安全领取任务并调用业务处理器。
+                            <ul style={projectListStyle}>
+                                <li>多版本流量控制：通过 Redis 定期广播版本号，旧版实例收到新版心跳后暂停处理任务。</li>
+                            </ul>
+                        </li>
+                        <li>缓存与性能优化：降低业务表中大 JSON 字段带来的读取压力。
+                            <ol style={projectListStyle}>
+                                <li>使用 Redis 缓存：每次读取时，将缓存中的数据更新时间戳与数据库比对，保障最终一致性。</li>
+                                <li>拆表：将高频访问的小字段拆到独立表，增量数据双写，读取时以旧表数据兜底。</li>
+                            </ol>
+                        </li>
+                        <li>维度映射查询优化：用 SQL JOIN 替代 Java 内存映射，支持自定义规则，降低 CPU 和内存开销。</li>
+                    </ul>
                 </div>
 
                 <h3 style={projectCompanyStyle}>拼多多集团</h3>
