@@ -150,7 +150,7 @@ export default function Home() {
                 <Header content={'项目经历'}></Header>
                 <h3 style={projectCompanyStyle}>浙江大应科技</h3>
                 <div style={{fontSize: 16, lineHeight: "21px"}}>
-                    <h4 style={{margin: "5px 0"}}>DataAgent</h4>
+                    <h4 style={{margin: "5px 0"}}>DataAgent / 数据智能体</h4>
                     <div>从 0 到 1 参与架构设计与落地。<b>架构上以 Git 托管的 dbt 模型仓库解耦 Agent 与业务平台</b>，让 LLM 通过统一的模型定义理解和维护已有数据资产。</div>
                     <ul style={projectListStyle}>
                         <li>
@@ -175,17 +175,17 @@ export default function Home() {
                     </ul>
 
                     <h4 style={{margin: "8px 0 5px"}}>ETL、调度、查询加速 (非vibeCoding)</h4>
-                    <div>解决海量数据的临时查询效率慢的问题：按指定指标和维度调度物化任务，通过上卷聚合复用物化结果。</div>
-                    <ul style={projectListStyle}>
-                        <li><Block/>独立完成架构改造：拆分出独立调度服务，设计跨系统交互 DSL、通信流程和异步数据回收方案。
-                            <ul style={projectSublistStyle}>
+                    <div>解决海量数据的临时查询效率慢的问题：按指定指标和维度调度物化任务，提供hive、spark、starrocks的接入场景构建物化数据，通过上卷聚合复用物化结果。</div>
+                    <ul style={projectSublistStyle}>
+                        <li><Block1/>独立完成架构改造：拆分出独立调度服务，设计跨系统交互 DSL、通信流程和异步数据回收方案。
+                            <ul style={projectListStyle}>
                                 <li><Block1/>难点在于调度服务独立后，如何在系统间信息隔离的情况下协调任务执行与数据回收。</li>
                             </ul>
                         </li>
-                        <li><Block/>基于平台定义的指标、维度等数据资产进行物化，通过调度系统触发更新把数据写入物化表。</li>
-                        <li><Block/>收到外部查询时，根据查询条件判断物化数据能否上卷，符合上卷条件可以直接使用物化结果。</li>
-                        <li><Block/>设计存量物化任务的灰度迁移流程，存量任务仍由旧系统调度，通过迁移接口分批注册到新系统。</li>
-                        <li><Block/>数据物化任务流量回放：
+                        <li><Block1/>基于平台定义的指标、维度等数据资产进行物化，通过调度系统触发更新把数据写入物化表。</li>
+                        <li><Block1/>收到外部查询时，根据查询条件判断物化数据能否上卷，符合上卷条件可以直接使用物化结果。</li>
+                        <li><Block1/>设计存量物化任务的灰度迁移流程，存量任务仍由旧系统调度，通过迁移接口分批注册到新系统。</li>
+                        <li><Block1/>数据物化任务流量回放：
                             <ul style={projectSublistStyle}>
                                 <li><Block1/>设计 dryRun 流程，复用方案保存逻辑，跳过所有数据库操作，仅返回物化 SQL。</li>
                                 <li><Block1/>在生产和预发环境分别执行 dryRun，再实际运行生成的两组 SQL，比对查询结果是否一致。</li>
