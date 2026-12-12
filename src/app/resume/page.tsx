@@ -5,6 +5,32 @@ import {Name} from "@/app/resume/components/Name";
 import {Block} from "@/app/resume/components/Block";
 import {Block1} from "@/app/resume/components/Block1";
 
+const workExperience = [
+    {
+        company: "浙江大应科技-DataAgent / 数据分析平台",
+        logo: "./aloudata.png",
+        period: "2025年3月-至今",
+        role: "JAVA开发/系统架构设计",
+        summary: "负责数据分析平台的 Agent 开发、任务调度架构设计、数据物化与性能优化。"
+    },
+    {
+        company: "拼多多集团-TEMU基础架构",
+        logo: "./pdd.jpg",
+        period: "2024年04月 - 2025年03月",
+        role: "基础架构服务端：监控平台",
+        summary: "负责监控平台服务端开发，优化时序数据库引擎，建设集群配置和监控数据链路管理平台。"
+    },
+    {
+        company: "字节跳动-电商团队",
+        logo: "./bd1.svg",
+        period: "2022年03月 - 2024年04月",
+        role: "客户端开发工程师",
+        summary: "负责抖音电商购物车模块业务需求迭代和技术演进，参与自研低代码 UI 渲染引擎建设。"
+    }
+];
+
+const projectCompanyStyle = {fontSize: 18, margin: "8px 0 3px"};
+
 export default function Home() {
 
     return (<div style={{display: "flex", flexDirection: "column"}}>
@@ -105,24 +131,22 @@ export default function Home() {
                 </div>
 
                 <Header content={'工作经历'}></Header>
-                <div style={{height:10}}></div>
-
-                <div style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignContent: "space-between",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    marginTop: 3,
-                    marginBottom: 3
-                }}>
-                    <div style={{display: "flex", flexDirection: "row", alignContent: "center", alignItems: "center"}}>
-                        <img style={{height: 35, paddingRight: 15}} src={"./aloudata.png"} alt={""}/>
-                        <div style={{fontWeight: "bold", fontSize: 18}}>浙江大应科技-数据分析平台</div>
+                {workExperience.map(({company, logo, period, role, summary}) => (
+                    <div key={company} style={{display: "flex", alignItems: "center", gap: 12, marginBottom: 12}}>
+                        <img style={{width: 40, height: 35, objectFit: "contain"}} src={logo} alt={""}/>
+                        <div style={{flex: 1}}>
+                            <div style={{display: "flex", flexWrap: "wrap", alignItems: "baseline", columnGap: 14}}>
+                                <b style={{fontSize: 18}}>{company}</b>
+                                <b style={{fontSize: 16}}>{role}</b>
+                                <u style={{fontSize: 13, marginLeft: "auto"}}>{period}</u>
+                            </div>
+                            <div style={{fontSize: 15, marginTop: 3, lineHeight: "21px"}}>{summary}</div>
+                        </div>
                     </div>
-                    <div style={{fontSize: 13, verticalAlign: "middle"}}><u>2025年04月 - 至今</u></div>
-                </div>
-                <div style={{fontWeight: "", fontSize: 16}}><b>JAVA开发/系统架构设计</b></div>
+                ))}
+
+                <Header content={'项目经历'}></Header>
+                <h3 style={projectCompanyStyle}>浙江大应科技</h3>
                 <div style={{marginTop: 0, marginBottom: 0, paddingLeft: 0, paddingRight: 0}}>
                     <div style={{
                         paddingLeft: 0,
@@ -148,7 +172,8 @@ export default function Home() {
                         fontSize: 16,
                         marginTop: 5,
                         marginBottom: 5,
-                        lineHeight: "21px"
+                        lineHeight: "21px",
+                        breakInside: "avoid"
                     }}><Block/><b>调度系统架构设计与落地</b>
                         <div style={{margin:0, paddingLeft:20}}>
                             <div><Block1/><b>从0到1设计并落地独立调度服务</b>，主导需求分析、架构选型、开发实现与上线发布，将原内嵌于业务系统的Quartz调度模块独立化；结合产品改造，采用<b>T+1任务实例预生成</b>，通过Kafka异步同步执行状态</div>
@@ -193,37 +218,8 @@ export default function Home() {
                         </div>
                     </div>
                 </div>
-                <div style={{height:20}}></div>
 
-                <div style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignContent: "space-between",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    marginTop: 3,
-                    marginBottom: 3
-                }}>
-                    <div style={{display: "flex", flexDirection: "row", alignContent: "center", alignItems: "center"}}>
-                        <img style={{height: 35, paddingRight: 15}} src={"./pdd.jpg"}/>
-                        <div style={{fontWeight: "bold", fontSize: 18}}>拼多多集团-TEMU基础架构</div>
-                    </div>
-                    <div style={{fontSize: 13, verticalAlign: "middle"}}><u>2024年04月 - 2025年03月</u></div>
-                </div>
-
-                <div style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignContent: "space-between",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    marginTop: 3,
-                    marginBottom: 3
-                }}>
-                    <div style={{fontWeight: "", fontSize: 16}}><b>基础架构服务端：监控平台</b></div>
-                    {/*<div style={{fontSize: 13, verticalAlign: "middle"}}>Base 上海</div>*/}
-                </div>
-
+                <h3 style={projectCompanyStyle}>拼多多集团</h3>
                 <div style={{marginTop: 0, marginBottom: 0, paddingLeft: 0, paddingRight: 0}}>
 
                     <div style={{
@@ -261,40 +257,11 @@ export default function Home() {
                         </div>
                     </div>
                 </div>
-                <div style={{height:20}}></div>
-                <div style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignContent: "space-between",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    marginTop: 3,
-                    marginBottom: 3
-                }}>
-                    <div style={{display: "flex", flexDirection: "row", alignContent: "center", alignItems: "center"}}>
-                        <img style={{height: 35, paddingRight: 15}} src={"./bd1.svg"}/>
-                        <div style={{fontWeight: "bold", fontSize: 18}}>字节跳动-电商团队</div>
-                    </div>
-                    <div style={{fontSize: 13, verticalAlign: "middle"}}><u>2022年03月 - 2024年04月</u></div>
-                </div>
 
-                <div style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    alignContent: "space-between",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    marginTop: 3,
-                    marginBottom: 3
-                }}>
-                    <div style={{fontWeight: "", fontSize: 16}}><b>客户端开发工程师</b></div>
-                    {/*<div style={{fontSize: 13, verticalAlign: "middle"}}>Base 上海</div>*/}
-                </div>
-
+                <h3 style={projectCompanyStyle}>字节跳动</h3>
                 <div style={{marginTop: 0, marginBottom: 0, paddingLeft: 0}}>
                     <div style={{paddingLeft: 0, fontSize: 16, marginTop: 5, marginBottom: 5}}>
-                        <div style={{display: "inline", fontWeight: "bold"}}>业务维度</div>
-                        ：负责抖音电商购物车模块业务需求迭代和技术演进
+                        <Block/><b>抖音电商购物车</b>
                         <div className='menu_two' style={{
                             paddingLeft: 20
                         }}>
@@ -337,8 +304,7 @@ export default function Home() {
                         </div>
                     </div>
                     <div style={{paddingLeft: 0, fontSize: 16, marginTop: 5, marginBottom: 5}}>
-                        <div style={{display: "inline", fontWeight: "bold"}}>技术维度</div>
-                        ：建设自研低代码UI渲染引擎和动态化交互方案
+                        <Block/><b>自研低代码UI渲染引擎和动态化交互方案</b>
                         <div className='menu_two' style={{
                             paddingLeft: 20
                         }}>
