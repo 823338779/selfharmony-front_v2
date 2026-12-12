@@ -97,7 +97,7 @@ export default function Home() {
                     marginBottom: 6,
                     lineHeight: "21px"
                 }}>
-                    具备<b>从0到1设计系统架构解决方案并推动落地</b>的实践经验，能够分析多种业务场景的问题，将业务需求转化为系统方案，推进<b>需求分析、技术选型、架构设计、开发实现与上线交付</b>。
+                    具备<u>从0到1设计系统架构解决方案并推动落地</u>的实践经验，能够分析多种业务场景的问题，将业务需求转化为系统方案，推进<u>需求分析、技术选型、架构设计、开发实现与上线交付</u>。
                 </div>
 
                 <Header content={'个人技能'}></Header>
@@ -109,7 +109,7 @@ export default function Home() {
                         marginBottom: 6,
                         lineHeight: "21px"
                     }}>
-                        <div style={{display: "inline", fontWeight: "bold"}}>编程语言：</div>
+                        <u>编程语言：</u>
                         熟练使用Java、GoLang
                     </div>
                     <div style={{
@@ -119,7 +119,7 @@ export default function Home() {
                         marginBottom: 6,
                         lineHeight: "21px"
                     }}>
-                        <div style={{display: "inline", fontWeight: "bold"}}>开发组件：</div>
+                        <u>开发组件：</u>
                         Redis、Kafka；MySQL、PostgreSQL、Doris、StarRocks等OLAP引擎
                     </div>
                     <div style={{
@@ -129,7 +129,7 @@ export default function Home() {
                         marginBottom: 6,
                         lineHeight: "21px"
                     }}>
-                        <div style={{display: "inline", fontWeight: "bold"}}>大数据技术：</div>
+                        <u>大数据技术：</u>
                         具有Flink、Spark、Hive使用经验
                     </div>
                 </div>
@@ -153,45 +153,45 @@ export default function Home() {
                 <h3 style={projectCompanyStyle}>浙江大应科技</h3>
                 <div className={styles.project}>
                     <h4 style={{margin: "5px 0"}}><Block2/>DataAgent / 数据智能体</h4>
-                    <div>从 0 到 1 参与架构设计与落地。<b>架构上以 Git 托管的 dbt 模型仓库解耦 Agent 与业务平台</b>，让 LLM 通过统一的模型定义理解和维护已有数据资产。</div>
-                    <ul style={projectListStyle}>
+                    <div>从 0 到 1 参与架构设计与落地。<u>架构上以 Git 托管的 dbt 模型仓库解耦 Agent 与业务平台</u>，让 LLM 通过统一的模型定义理解和维护已有数据资产。</div>
+                    <ul style={projectSublistStyle}>
                         <li>
                             <Block/><b>Agent 侧</b>
                             <ul style={projectSublistStyle}>
                                 <li><Block1/>用 Workflow 编排数据分析与 dbt 建模流程，减少重复开发 Skill 的工作量。</li>
-                                <li><Block1/>数据分析流程引入<b>业务本体（Ontology）</b>提供实体之间关系，让 LLM 沿关系拓扑自主选择查询路径。</li>
+                                <li><Block1/>数据分析流程引入<u>业务本体（Ontology）</u>提供实体之间关系，让 LLM 沿关系拓扑自主选择查询路径。</li>
                                 <li><Block1/>dbt 建模流程对接 Gitea，在业务库暂存变更，支持 Agent 审查、提交和推送 dbt 模型。</li>
-                                <li><Block1/>基于<b>运行时快照</b>实现 ReAct 中断与恢复，将用户回答作为工具调用结果返回给 LLM。</li>
-                                <li><Block1/>基于 Elasticsearch 实现 <b>RAG 混合检索</b>，用关键词匹配补充向量检索遗漏的结果。</li>
+                                <li><Block1/>基于<u>运行时快照</u>实现 ReAct 中断与恢复，将用户回答作为工具调用结果返回给 LLM。</li>
+                                <li><Block1/>基于 Elasticsearch 实现 <u>RAG 混合检索</u>，用关键词匹配补充向量检索遗漏的结果。</li>
                                 <li><Block1/>提升长期记忆召回能力：为每个记忆切片标注所属领域，ReAct 流程前把当前可选的所有的spec填进提示词</li>
                             </ul>
                         </li>
                         <li style={{breakInside: "avoid"}}>
                             <Block/><b>执行层 / dbt接入层</b>
                             <ul style={projectSublistStyle}>
-                                <li><Block1/>将 dbt-core 和 MetricFlow 封装为<b>无状态 Python 服务</b>，解除对本地文件系统的依赖。</li>
+                                <li><Block1/>将 dbt-core 和 MetricFlow 封装为<u>无状态 Python 服务</u>，解除对本地文件系统的依赖。</li>
                                 <li><Block1/>对开源代码二次开发：通过 SQL JOIN 实现维度值映射，支持多路径关联查询，解析 SQL 并注入权限条件。</li>
-                                <li><Block1/>优化 Jinja 宏加载，移除外部宏文件，使 <b>dbt 编译产物体积缩至原来的 40%</b>。</li>
+                                <li><Block1/>优化 Jinja 宏加载，移除外部宏文件，使 <u>dbt 编译产物体积缩至原来的 40%</u>。</li>
                             </ul>
                         </li>
                     </ul>
 
                     <h4 style={{margin: "8px 0 5px"}}><Block2/>ETL、调度、查询加速 (非vibeCoding)</h4>
-                    <div>解决海量数据的临时查询效率慢的问题：基于平台定义的指标、维度等数据资产进行物化，通过调度系统触发更新把数据写入物化表，<b>提供spark、StarRocks多种构建场景，通过上卷聚合复用物化结果</b>。</div>
+                    <div>解决海量数据的临时查询效率慢的问题：基于平台定义的指标、维度等数据资产进行物化，通过调度系统触发更新把数据写入物化表，<u>提供spark、StarRocks多种构建场景，通过上卷聚合复用物化结果</u>。</div>
                     <ul style={projectSublistStyle}>
-                        <li><Block1/><b>独立完成架构改造</b>：拆分出独立调度服务，设计<b>跨系统交互 DSL</b>、通信流程和异步数据回收方案。
+                        <li><Block/> <b><u>独立完成架构改造</u>：拆分出独立调度服务，设计<u>跨系统交互 DSL</u>、通信流程和异步数据回收方案。</b>
                             <ul style={projectSublistStyle}>
                                 <li><Block1/>难点在于调度服务独立后，如何在系统间信息隔离的情况下协调任务执行信息，以及跨系统数据回收。</li>
                             </ul>
                         </li>
-                        <li><Block1/>收到外部查询时，根据查询条件判断物化数据能否上卷，符合上卷条件可以直接使用物化结果。</li>
-                        <li><Block1/>设计存量物化任务的<b>灰度迁移流程</b>，存量任务仍由旧系统调度，通过迁移接口分批注册到新系统。</li>
-                        <li><Block1/><b>数据物化任务流量回放</b>：
+                        <li><Block/><b>数据物化任务流量回放</b>：
                             <ul style={projectSublistStyle}>
-                                <li><Block1/>设计 <b>dryRun</b> 流程，复用方案保存逻辑，跳过所有数据库操作，仅返回物化 SQL。</li>
-                                <li><Block1/>在生产和预发环境分别执行 dryRun，再实际运行生成的两组 SQL，<b>比对查询结果是否一致</b>。</li>
+                                <li><Block1/>设计 <u>dryRun</u> 流程，复用方案保存逻辑，跳过所有数据库操作，仅返回物化 SQL。</li>
+                                <li><Block1/>在生产和预发环境分别执行 dryRun，再实际运行生成的两组 SQL，<u>比对查询结果是否一致</u>。</li>
                             </ul>
                         </li>
+                        <li><Block/>收到外部查询时，根据查询条件判断物化数据能否上卷，符合上卷条件可以直接使用物化结果。</li>
+                        <li><Block/>设计存量物化任务的<u>灰度迁移流程</u>，存量任务仍由旧系统调度，通过迁移接口分批注册到新系统。</li>
                     </ul>
 
                     <h4 style={{margin: "8px 0 5px"}}>其他</h4>
@@ -219,7 +219,7 @@ export default function Home() {
                         fontSize: 16,
                         marginTop: 5,
                         marginBottom: 5
-                    }}><Block/><b>InfluxDB引擎优化【GoLang】：</b>针对时序数据库倒排索引的刷盘瓶颈，设计内存缓存层实现<b>批量刷盘策略</b>，引入LSM-Tree思想优化写入路径，<b>磁盘IO降低约40%</b>
+                    }}><Block/><u>InfluxDB引擎优化【GoLang】：</u>针对时序数据库倒排索引的刷盘瓶颈，设计内存缓存层实现<u>批量刷盘策略</u>，引入LSM-Tree思想优化写入路径，<u>磁盘IO降低约40%</u>
                     </div>
 
                     <div style={{
@@ -229,9 +229,9 @@ export default function Home() {
                         marginBottom: 0
                     }}><Block/><b>数据库集群配置平台</b>
                         <div style={{margin:0, paddingLeft:20}}>
-                            <div><Block1/> 践行<b>配置即代码（CaC）</b>理念，配置变更接入GitLab代码仓库，实现版本控制与审计追溯</div>
-                            <div><Block1/> 基于Jinja2模板引擎实现<b>配置模板与配置参数分离</b>，模板中定义占位符，运行时动态填充业务数据生成最终配置，提升复用性</div>
-                            <div><Block1/> 设计"标签"抽象层屏蔽底层配置细节，运维人员面向标签选择即可，<b>降低操作门槛</b></div>
+                            <div><Block1/> 践行<u>配置即代码（CaC）</u>理念，配置变更接入GitLab代码仓库，实现版本控制与审计追溯</div>
+                            <div><Block1/> 基于Jinja2模板引擎实现<u>配置模板与配置参数分离</u>，模板中定义占位符，运行时动态填充业务数据生成最终配置，提升复用性</div>
+                            <div><Block1/> 设计"标签"抽象层屏蔽底层配置细节，运维人员面向标签选择即可，<u>降低操作门槛</u></div>
                         </div>
                     </div>
 
@@ -242,8 +242,8 @@ export default function Home() {
                         marginBottom: 5
                     }}><Block/><b>监控数据链路管理平台</b>
                         <div style={{margin:0, paddingLeft:20}}>
-                            <div><Block1/> 基于持久化树形结构实现<b>数据链路可视化</b>，支持链路变更展示、历史回溯与版本对比</div>
-                            <div><Block1/> 打通数据库引擎与Kafka节点配置，实现数据源代理、订阅信息等<b>一站式敏捷配置</b></div>
+                            <div><Block1/> 基于持久化树形结构实现<u>数据链路可视化</u>，支持链路变更展示、历史回溯与版本对比</div>
+                            <div><Block1/> 打通数据库引擎与Kafka节点配置，实现数据源代理、订阅信息等<u>一站式敏捷配置</u></div>
                         </div>
                     </div>
                 </div>
@@ -260,7 +260,7 @@ export default function Home() {
                                 fontSize: 16,
                                 marginTop: 5,
                                 marginBottom: 5
-                            }}><Block1/><b>从0到1参与开发服务端低代码渲染方案</b>，跨团队制定协议方案；对于原有购物车页面进行代码重构，<br/>
+                            }}><Block1/><u>从0到1参与开发服务端低代码渲染方案</u>，跨团队制定协议方案；对于原有购物车页面进行代码重构，<br/>
                                 适配服务端渲染协议实现根据服务端配置view、actions等配置进行对接渲染和交互效果
                             </div>
 
@@ -269,7 +269,7 @@ export default function Home() {
                                 fontSize: 16,
                                 marginTop: 5,
                                 marginBottom: 5
-                            }}><Block1/><b>基于Golang微服务框架</b>，维护服务端Api层业务迭代；
+                            }}><Block1/><u>基于Golang微服务框架</u>，维护服务端Api层业务迭代；
                             </div>
 
                             <div style={{
