@@ -175,11 +175,11 @@ export default function Home() {
                     </ul>
 
                     <h4 style={{margin: "8px 0 5px"}}>ETL、调度、查询加速 (非vibeCoding)</h4>
-                    <div>解决海量数据的临时查询效率慢的问题：按指定指标和维度调度物化任务，提供hive、spark、starrocks的接入场景构建物化数据，通过上卷聚合复用物化结果。</div>
+                    <div>解决海量数据的临时查询效率慢的问题：按指定指标和维度执行物化任务，提供hive、spark、starrocks的接入场景构建物化数据，通过上卷聚合复用物化结果。</div>
                     <ul style={projectSublistStyle}>
                         <li><Block1/>独立完成架构改造：拆分出独立调度服务，设计跨系统交互 DSL、通信流程和异步数据回收方案。
                             <ul style={projectListStyle}>
-                                <li><Block1/>难点在于调度服务独立后，如何在系统间信息隔离的情况下协调任务执行与数据回收。</li>
+                                <li><Block1/>难点在于调度服务独立后，如何在系统间信息隔离的情况下协调任务执行信息，以及跨系统数据回收。</li>
                             </ul>
                         </li>
                         <li><Block1/>基于平台定义的指标、维度等数据资产进行物化，通过调度系统触发更新把数据写入物化表。</li>
