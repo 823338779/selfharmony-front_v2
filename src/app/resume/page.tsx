@@ -4,6 +4,8 @@ import {Header} from "@/app/resume/components/resume_component_header";
 import {Name} from "@/app/resume/components/Name";
 import {Block} from "@/app/resume/components/Block";
 import {Block1} from "@/app/resume/components/Block1";
+import {Block2} from "@/app/resume/components/Block2";
+import styles from "./resume.module.css";
 
 const workExperience = [
     {
@@ -30,7 +32,7 @@ const workExperience = [
 ];
 
 const projectCompanyStyle = {fontSize: 18, margin: "8px 0 3px"};
-const projectListStyle = {margin: 0, paddingLeft: 0, listStyle: "none", lineHeight: 21 / 16};
+const projectListStyle = {paddingLeft: 0, listStyle: "none"};
 const projectSublistStyle = {...projectListStyle, paddingLeft: 20};
 
 export default function Home() {
@@ -149,8 +151,8 @@ export default function Home() {
 
                 <Header content={'项目经历'}></Header>
                 <h3 style={projectCompanyStyle}>浙江大应科技</h3>
-                <div style={{fontSize: 16, lineHeight: "21px"}}>
-                    <h4 style={{margin: "5px 0"}}>DataAgent / 数据智能体</h4>
+                <div className={styles.project}>
+                    <h4 style={{margin: "5px 0"}}><Block2/>DataAgent / 数据智能体</h4>
                     <div>从 0 到 1 参与架构设计与落地。<b>架构上以 Git 托管的 dbt 模型仓库解耦 Agent 与业务平台</b>，让 LLM 通过统一的模型定义理解和维护已有数据资产。</div>
                     <ul style={projectListStyle}>
                         <li>
@@ -174,20 +176,20 @@ export default function Home() {
                         </li>
                     </ul>
 
-                    <h4 style={{margin: "8px 0 5px"}}>ETL、调度、查询加速 (非vibeCoding)</h4>
-                    <div>解决海量数据的临时查询效率慢的问题：基于平台定义的指标、维度等数据资产进行物化，通过调度系统触发更新把数据写入物化表，提供spark、StarRocks多种构建场景，通过上卷聚合复用物化结果。</div>
+                    <h4 style={{margin: "8px 0 5px"}}><Block2/>ETL、调度、查询加速 (非vibeCoding)</h4>
+                    <div>解决海量数据的临时查询效率慢的问题：基于平台定义的指标、维度等数据资产进行物化，通过调度系统触发更新把数据写入物化表，<b>提供spark、StarRocks多种构建场景，通过上卷聚合复用物化结果</b>。</div>
                     <ul style={projectSublistStyle}>
-                        <li><Block1/>独立完成架构改造：拆分出独立调度服务，设计跨系统交互 DSL、通信流程和异步数据回收方案。
+                        <li><Block1/><b>独立完成架构改造</b>：拆分出独立调度服务，设计<b>跨系统交互 DSL</b>、通信流程和异步数据回收方案。
                             <ul style={projectSublistStyle}>
                                 <li><Block1/>难点在于调度服务独立后，如何在系统间信息隔离的情况下协调任务执行信息，以及跨系统数据回收。</li>
                             </ul>
                         </li>
                         <li><Block1/>收到外部查询时，根据查询条件判断物化数据能否上卷，符合上卷条件可以直接使用物化结果。</li>
-                        <li><Block1/>设计存量物化任务的灰度迁移流程，存量任务仍由旧系统调度，通过迁移接口分批注册到新系统。</li>
-                        <li><Block1/>数据物化任务流量回放：
+                        <li><Block1/>设计存量物化任务的<b>灰度迁移流程</b>，存量任务仍由旧系统调度，通过迁移接口分批注册到新系统。</li>
+                        <li><Block1/><b>数据物化任务流量回放</b>：
                             <ul style={projectSublistStyle}>
-                                <li><Block1/>设计 dryRun 流程，复用方案保存逻辑，跳过所有数据库操作，仅返回物化 SQL。</li>
-                                <li><Block1/>在生产和预发环境分别执行 dryRun，再实际运行生成的两组 SQL，比对查询结果是否一致。</li>
+                                <li><Block1/>设计 <b>dryRun</b> 流程，复用方案保存逻辑，跳过所有数据库操作，仅返回物化 SQL。</li>
+                                <li><Block1/>在生产和预发环境分别执行 dryRun，再实际运行生成的两组 SQL，<b>比对查询结果是否一致</b>。</li>
                             </ul>
                         </li>
                     </ul>
@@ -200,7 +202,7 @@ export default function Home() {
                             </ul>
                         </li>
                         <li><Block/>缓存与性能优化：降低业务表中大 JSON 字段带来的读取压力。
-                            <ol style={{margin: 0, paddingLeft: 20}}>
+                            <ol style={{paddingLeft: 20}}>
                                 <li>使用 Redis 缓存：每次读取时，将缓存中的数据更新时间戳与数据库比对，保障最终一致性。</li>
                                 <li>拆表：将高频访问的小字段拆到独立表，增量数据双写，读取时以旧表数据兜底。</li>
                             </ol>
@@ -210,14 +212,13 @@ export default function Home() {
                 </div>
 
                 <h3 style={projectCompanyStyle}>拼多多集团</h3>
-                <div style={{marginTop: 0, marginBottom: 0, paddingLeft: 0, paddingRight: 0}}>
+                <div className={styles.project}>
 
                     <div style={{
                         paddingLeft: 0,
                         fontSize: 16,
                         marginTop: 5,
-                        marginBottom: 5,
-                        lineHeight: "21px"
+                        marginBottom: 5
                     }}><Block/><b>InfluxDB引擎优化【GoLang】：</b>针对时序数据库倒排索引的刷盘瓶颈，设计内存缓存层实现<b>批量刷盘策略</b>，引入LSM-Tree思想优化写入路径，<b>磁盘IO降低约40%</b>
                     </div>
 
@@ -238,8 +239,7 @@ export default function Home() {
                         paddingLeft: 0,
                         fontSize: 16,
                         marginTop: 5,
-                        marginBottom: 5,
-                        lineHeight: "21px"
+                        marginBottom: 5
                     }}><Block/><b>监控数据链路管理平台</b>
                         <div style={{margin:0, paddingLeft:20}}>
                             <div><Block1/> 基于持久化树形结构实现<b>数据链路可视化</b>，支持链路变更展示、历史回溯与版本对比</div>
@@ -249,7 +249,7 @@ export default function Home() {
                 </div>
 
                 <h3 style={projectCompanyStyle}>字节跳动</h3>
-                <div style={{marginTop: 0, marginBottom: 0, paddingLeft: 0}}>
+                <div className={styles.project}>
                     <div style={{paddingLeft: 0, fontSize: 16, marginTop: 5, marginBottom: 5}}>
                         <Block/><b>抖音电商购物车</b>
                         <div className='menu_two' style={{
@@ -259,8 +259,7 @@ export default function Home() {
                                 paddingLeft: 0,
                                 fontSize: 16,
                                 marginTop: 5,
-                                marginBottom: 5,
-                                lineHeight: "21px"
+                                marginBottom: 5
                             }}><Block1/><b>从0到1参与开发服务端低代码渲染方案</b>，跨团队制定协议方案；对于原有购物车页面进行代码重构，<br/>
                                 适配服务端渲染协议实现根据服务端配置view、actions等配置进行对接渲染和交互效果
                             </div>
@@ -269,8 +268,7 @@ export default function Home() {
                                 paddingLeft: 0,
                                 fontSize: 16,
                                 marginTop: 5,
-                                marginBottom: 5,
-                                lineHeight: "21px"
+                                marginBottom: 5
                             }}><Block1/><b>基于Golang微服务框架</b>，维护服务端Api层业务迭代；
                             </div>
 
@@ -278,8 +276,7 @@ export default function Home() {
                                 paddingLeft: 0,
                                 fontSize: 16,
                                 marginTop: 5,
-                                marginBottom: 5,
-                                lineHeight: "21px"
+                                marginBottom: 5
                             }}><Block1/>基于自研全局动态化方案长期支持业务和技术迭代；
                             </div>
 
@@ -287,8 +284,7 @@ export default function Home() {
                                 paddingLeft: 0,
                                 fontSize: 16,
                                 marginTop: 5,
-                                marginBottom: 5,
-                                lineHeight: "21px"
+                                marginBottom: 5
                             }}><Block1/>跟进业务需求迭代，用React、android-native等平台开发视图、交互、前端性能优化等
                             </div>
                         </div>
@@ -302,16 +298,14 @@ export default function Home() {
                                 paddingLeft: 0,
                                 fontSize: 16,
                                 marginTop: 5,
-                                marginBottom: 5,
-                                lineHeight: "21px"
+                                marginBottom: 5
                             }}><Block1/>通过自研协议实现高性能UI动态化渲染；减少前端样式改动导致的发版；
                             </div>
                             <div style={{
                                 paddingLeft: 0,
                                 fontSize: 16,
                                 marginTop: 5,
-                                marginBottom: 5,
-                                lineHeight: "21px"
+                                marginBottom: 5
                             }}><Block1/>通过后端和客户端数据流转协议实现页面交互动态化。使业务逻辑后移到服务端，<br/>大幅减少用户交互逻辑带来的客户端发版
                             </div>
                         </div>
