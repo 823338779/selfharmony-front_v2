@@ -160,7 +160,7 @@ export default function Home() {
                                 <li><Block1/>dbt 建模流程对接 Gitea，在业务库暂存变更，支持 Agent 审查、提交和推送 dbt 模型。</li>
                                 <li><Block1/>基于<u>运行时快照</u>实现 ReAct 中断与恢复，将用户回答作为工具调用结果返回给 LLM。</li>
                                 <li><Block1/>基于 Elasticsearch 实现 <u>RAG 混合检索</u>，用关键词匹配补充向量检索遗漏的结果。</li>
-                                <li><Block1/>提升长期记忆召回能力：为每个记忆切片标注所属领域，ReAct 流程前把当前可选的所有的spec填进提示词</li>
+                                <li><Block1/>提升长期记忆召回能力：为每个记忆切片标注tag，ReAct 流程前重建长期记忆工具的schema把当前存量tag填进提示词</li>
                             </ul>
                         </li>
                         <li style={{breakInside: "avoid"}}>
