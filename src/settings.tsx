@@ -10,7 +10,7 @@ export const getRealHost = () => {
         return HOST
     }
     let url = window.location.host;
-    if (url.indexOf('localhost:3000') != -1) {
+    if (url.indexOf('localhost:3001') != -1) {
         HOST = a.DEBUG_HOST
     } else {
         HOST = a.ONLINE_HOST

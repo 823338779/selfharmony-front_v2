@@ -158,8 +158,9 @@ export default function Home() {
                                 <li><Block1/>用 Workflow 编排数据分析与 dbt 建模流程，减少重复开发 Skill 的工作量。</li>
                                 <li><Block1/>数据分析流程引入<u>业务本体（Ontology）</u>提供实体之间关系，让 LLM 沿关系拓扑自主选择查询路径。</li>
                                 <li><Block1/>dbt 建模流程对接 Gitea，在业务库暂存变更，支持 Agent 审查、提交和推送 dbt 模型。</li>
-                                <li><Block1/>基于<u>运行时快照</u>实现 ReAct 中断与恢复，将用户回答作为工具调用结果返回给 LLM。</li>
-                                <li><Block1/>基于 Elasticsearch 实现 <u>RAG 混合检索</u>，用关键词匹配补充向量检索遗漏的结果。</li>
+                                {/*<li><Block1/>基于<u>运行时快照</u>实现 ReAct 中断与恢复，将用户回答作为工具调用结果返回给 LLM。</li>*/}
+                                {/*<li><Block1/><u>沙盒</u>实现：待补充</li>*/}
+                                <li><Block1/><u>RAG 混合检索</u>：通过elasticSearch存储知识文档，倒排索引和余弦相似度分别打分混合召回。</li>
                                 <li><Block1/>提升长期记忆召回能力：为每个记忆切片标注tag，ReAct 流程前重建长期记忆工具的schema把当前存量tag填进提示词</li>
                             </ul>
                         </li>
