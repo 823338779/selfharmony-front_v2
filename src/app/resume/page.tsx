@@ -176,15 +176,15 @@ export default function Home() {
                     <h4 style={{margin: "8px 0 5px"}}><Block2/>ETL、调度、查询加速 (非vibeCoding)</h4>
                     <div>解决海量数据的临时查询效率慢的问题：基于平台定义的指标、维度等数据资产进行物化，通过调度系统触发更新把数据写入物化表，<u>提供spark、StarRocks多种构建场景，通过上卷聚合复用物化结果</u>。</div>
                     <ul style={projectSublistStyle}>
-                        <li><Block/> <b><u>独立完成架构改造</u>：拆分出独立调度服务，设计<u>跨系统交互 DSL</u>、通信流程和异步数据回收方案。</b>
+                        <li><Block/><b>独立从 0 到 1 改造调度系统架构</b>：完成架构选型，将调度模块从业务系统中拆出作为独立服务。
                             <ul style={projectSublistStyle}>
-                                <li><Block1/>难点在于调度服务独立后，如何在系统间信息隔离的情况下协调任务执行信息，以及跨系统数据回收。</li>
+                                <li><Block1/>设计<u>跨系统任务 DSL</u> 和异步回传机制，解决服务拆分后的任务协同与执行数据回收问题。</li>
                             </ul>
                         </li>
-                        <li><Block/><b>数据物化任务流量回放</b>：
+                        <li><Block/><b>独立从 0 到 1 建设数据物化任务流量回放机制</b>：用真实业务任务验证版本升级前后的数据一致性。
                             <ul style={projectSublistStyle}>
-                                <li><Block1/>设计 <u>dryRun</u> 流程，复用方案保存逻辑，跳过所有数据库操作，仅返回物化 SQL。</li>
-                                <li><Block1/>在生产和预发环境分别执行 dryRun，再实际运行生成的两组 SQL，<u>比对查询结果是否一致</u>。</li>
+                                <li><Block1/>设计 <u>dryRun</u> 流程，复用方案保存逻辑，跳过数据库操作，仅生成物化 SQL。</li>
+                                <li><Block1/>在生产和预发环境分别执行 dryRun，再运行生成的两组 SQL，<u>比对查询结果</u>。</li>
                             </ul>
                         </li>
                         <li><Block/>收到外部查询时，根据查询条件判断物化数据能否上卷，符合上卷条件可以直接使用物化结果。</li>
@@ -192,14 +192,14 @@ export default function Home() {
                     </ul>
 
                     <h4 style={{margin: "8px 0 5px"}}>其他</h4>
-                    <ul style={projectListStyle}>
+                    <ul className={styles.otherProjects} style={projectSublistStyle}>
                         <li><Block/>通用批量异步任务中台：统一接入接口，集群实例通过数据库染色安全领取任务并调用业务处理器。
-                            <ul style={projectSublistStyle}>
+                            <ul style={projectListStyle}>
                                 <li><Block1/>多版本流量控制：通过 Redis 定期广播版本号，旧版实例收到新版心跳后暂停处理任务。</li>
                             </ul>
                         </li>
                         <li><Block/>缓存与性能优化：降低业务表中大 JSON 字段带来的读取压力。
-                            <ol style={{paddingLeft: 20}}>
+                            <ol>
                                 <li>使用 Redis 缓存：每次读取时，将缓存中的数据更新时间戳与数据库比对，保障最终一致性。</li>
                                 <li>拆表：将高频访问的小字段拆到独立表，增量数据双写，读取时以旧表数据兜底。</li>
                             </ol>
